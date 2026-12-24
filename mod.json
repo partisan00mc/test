@@ -1,0 +1,87 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "recordable.record-able",
+    "name": "Record-able",
+    "version": "v0.2.0",
+    "developer": "Record-able Team",
+    "description": "Record your gameplay without leaving the game",
+    "settings": {
+        "ffmpeg-path": {
+            "type": "file",
+            "name": "FFmpeg",
+            "description": "Your copy of ffmpeg.exe",
+            "default": "",
+            "control": {
+                "dialog": "open"
+            }
+        },
+        "encoder": {
+            "type": "string",
+            "name": "Encoder",
+            "default": "libx264",
+            "one-of": [
+                "libx264",
+                "h264_nvenc",
+                "h264_amf",
+                "h264_qsv"
+            ]
+        },
+        "fps": {
+            "type": "int",
+            "name": "FPS",
+            "description": "Requested output frame rate; actual capture is limited by the game frame rate.",
+            "default": 60,
+            "min": 30,
+            "max": 480,
+            "one-of": [
+                30,
+                60,
+                120,
+                240,
+                360,
+                480
+            ]
+        },
+        "bitrate": {
+            "type": "int",
+            "name": "Bitrate (Mbps)",
+            "default": 12,
+            "min": 2,
+            "max": 60
+        },
+        "record-key": {
+            "type": "keybind",
+            "name": "Start or stop recording",
+            "default": "F6",
+            "category": "universal"
+        },
+        "folder-key": {
+            "type": "keybind",
+            "name": "Open recordings folder",
+            "default": "F7",
+            "category": "universal"
+        },
+        "recording-folder": {
+            "type": "string",
+            "name": "Recording folder",
+            "description": "Absolute path, or a path relative to the mod save folder. Leave empty to use the default recordings folder.",
+            "default": ""
+        },
+        "resolution": {
+            "type": "string",
+            "name": "Output resolution",
+            "description": "Output height; preserves the game window aspect ratio.",
+            "default": "1080p",
+            "one-of": [
+                "720p",
+                "1080p",
+                "1440p",
+                "4K (2160p)",
+                "Source"
+            ]
+        }
+    }
+}
