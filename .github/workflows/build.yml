@@ -1,0 +1,15 @@
+
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
