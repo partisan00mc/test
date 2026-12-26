@@ -1,0 +1,103 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "recordable.record-able",
+    "name": "Record-able",
+    "version": "v0.3.2",
+    "developer": "Record-able Team",
+    "description": "Record gameplay with validated OpenGL capture, floating controls, automatic attempts, best-run retention, and monitored FFmpeg encoding",
+    "settings": {
+        "ffmpeg-path": {
+            "type": "file",
+            "name": "FFmpeg",
+            "description": "Select ffmpeg.exe. If empty, Record-able searches the game folder and PATH.",
+            "default": "",
+            "control": {
+                "dialog": "open"
+            }
+        },
+        "encoder": {
+            "type": "string",
+            "name": "Encoder",
+            "default": "libx264",
+            "one-of": [
+                "libx264",
+                "h264_nvenc",
+                "h264_amf",
+                "h264_qsv"
+            ]
+        },
+        "fps": {
+            "type": "string",
+            "name": "FPS",
+            "description": "Requested output frame rate. Actual capture is limited to the measured game frame rate.",
+            "default": "60",
+            "one-of": [
+                "30",
+                "60",
+                "120",
+                "240",
+                "360",
+                "480"
+            ]
+        },
+        "bitrate": {
+            "type": "int",
+            "name": "Bitrate (Mbps)",
+            "default": 12,
+            "min": 2,
+            "max": 60
+        },
+        "record-key": {
+            "type": "keybind",
+            "name": "Start or stop recording",
+            "default": "F6",
+            "category": "universal"
+        },
+        "folder-key": {
+            "type": "keybind",
+            "name": "Open recordings folder",
+            "default": "F7",
+            "category": "universal"
+        },
+        "recording-folder": {
+            "type": "string",
+            "name": "Recording folder",
+            "description": "Absolute path or path relative to the mod save folder. Empty uses the default recordings folder.",
+            "default": ""
+        },
+        "resolution": {
+            "type": "string",
+            "name": "Output resolution",
+            "description": "Output height; preserves the game window aspect ratio.",
+            "default": "1080p",
+            "one-of": [
+                "720p",
+                "1080p",
+                "1440p",
+                "4K (2160p)",
+                "Source"
+            ]
+        },
+        "show-overlay": {
+            "type": "bool",
+            "name": "Show floating recording button",
+            "description": "Show a clickable REC/STOP button in gameplay.",
+            "default": true
+        },
+        "auto-record": {
+            "type": "bool",
+            "name": "Automatically record attempts",
+            "description": "Start recording automatically when a level starts and stop when an attempt ends.",
+            "default": false
+        },
+        "keep-best-runs": {
+            "type": "bool",
+            "name": "Keep My Best Runs",
+            "description": "Keep only a new highest-progress recording for each level. Saved clips are stored in recordings/best-runs.",
+            "default": false
+        }
+    }
+}
